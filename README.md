@@ -1,0 +1,2 @@
+# Smartdent
+AI DENTAL DETECTION APP
