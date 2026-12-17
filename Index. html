@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartDent</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f8f8;
+  color: #183b3d;
+  text-align: center;
+}
+header {
+  background: #087f83;
+  color: white;
+  padding: 25px;
+  font-size: 27px;
+  font-weight: bold;
+}
+main {
+  padding: 25px 18px;
+  max-width: 500px;
+  margin: auto;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 20px;
+  box-shadow: 0 3px 15px #00000012;
+}
+button, .upload {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #087f83;
+  color: white;
+  font-size: 17px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+.upload { background: #e2f3f2; color: #087f83; }
+img {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+#preview { display: none; }
+#result {
+  margin-top: 18px;
+  line-height: 1.8;
+}
+small { color: #667; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header>🦷 SmartDent</header>
+<main>
+  <h2>ابتسامتك تستحق العناية</h2>
+  <p>ارفع صورة لأسنانك لبدء الفحص الأولي.</p>
+
+  <section class="card">
+    <h3>📷 صورة الأسنان</h3>
+    <label class="upload" for="photo">اختر صورة من هاتفك</label>
+    <input id="photo" type="file" accept="image/*"
+      hidden onchange="showPhoto(event)">
+    <img id="preview" alt="معاينة صورة الأسنان">
+    <button onclick="analyze()">تحليل الصورة</button>
+    <div id="result"></div>
+  </section>
+
+  <p><small>
+  تنبيه: هذه نسخة تجريبية. لا تقدم تشخيصاً طبياً
+  ولا تستطيع تأكيد وجود التسوس. راجع طبيب الأسنان
+  للفحص والتشخيص.
+  </small></p>
+</main>
+
+<script>
+function showPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("اختر صورة صحيحة");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = document.getElementById("preview");
+    img.src = e.target.result;
+    img.style.display = "block";
+    document.getElementById("result").textContent = "";
+  };
+  reader.readAsDataURL(file);
+}
+
+function analyze() {
+  const photo = document.getElementById("photo");
+  const result = document.getElementById("result");
+  if (!photo.files.length) {
+    result.textContent = "فضلاً اختر صورة الأسنان أولاً.";
+    return;
+  }
+  result.textContent =
+    "تم تحميل الصورة بنجاح. نظام تحليل التسوس بالذكاء الاصطناعي سيكون المرحلة القادمة. هذه النسخة لا تشخص التسوس.";
+}
+</script>
+</body>
+</html>
